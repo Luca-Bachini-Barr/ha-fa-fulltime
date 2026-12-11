@@ -16,11 +16,13 @@ CONF_DIVISION_ID = "division_id"
 CONF_DIVISION_NAME = "division_name"
 CONF_TEAM = "team"
 CONF_SCAN_INTERVAL = "scan_interval"
+CONF_VERIFY_SSL = "verify_ssl"
 
 # Unofficial JSON API over FA Full-Time (github.com/jwhughes-work/FullTimeAPI).
 # Full-Time itself sits behind Cloudflare bot checks that block plain HTTP
 # clients, so this integration talks to that API (public or self-hosted).
 DEFAULT_API_URL = "https://faapi.jwhsolutions.co.uk"
+DEFAULT_VERIFY_SSL = True
 DEFAULT_SCAN_INTERVAL = 120  # minutes
 MIN_SCAN_INTERVAL = 30
 MAX_SCAN_INTERVAL = 1440

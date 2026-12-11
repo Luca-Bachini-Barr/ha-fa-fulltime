@@ -49,7 +49,11 @@
         "title": "FA Full-Time options",
         "data": {
           "scan_interval": "Check every",
-          "api_url": "FullTime API URL"
+          "api_url": "FullTime API URL",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "verify_ssl": "Turn off only while the API's certificate is broken, for example expired. Without it, Home Assistant can't tell whether the answers really come from the API."
         }
       }
     }

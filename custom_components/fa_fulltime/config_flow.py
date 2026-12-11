@@ -14,6 +14,7 @@ from homeassistant.config_entries import (
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -36,8 +37,10 @@ from .const import (
     CONF_LEAGUE_NAME,
     CONF_SCAN_INTERVAL,
     CONF_TEAM,
+    CONF_VERIFY_SSL,
     DEFAULT_API_URL,
     DEFAULT_SCAN_INTERVAL,
+    DEFAULT_VERIFY_SSL,
     DOMAIN,
     FULLTIME_TZ,
     MAX_SCAN_INTERVAL,
@@ -234,6 +237,10 @@ class FullTimeOptionsFlow(OptionsFlow):
                     vol.Required(CONF_API_URL, default=api_url): TextSelector(
                         TextSelectorConfig(type=TextSelectorType.URL)
                     ),
+                    vol.Required(
+                        CONF_VERIFY_SSL,
+                        default=entry.options.get(CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL),
+                    ): BooleanSelector(),
                 }
             ),
         )
