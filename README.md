@@ -22,7 +22,7 @@ Or copy `custom_components/fa_fulltime` into your config's `custom_components` f
 
 Add the integration again for each extra team. Loading a division can take up to a minute: the API renders Full-Time pages in a browser when they are not cached.
 
-**Options:** how often to check (default every 120 minutes, 30–1440) and the API URL.
+**Options:** how often to check (default every 120 minutes, 30–1440), the API URL, and whether to verify its SSL certificate (on by default; turn it off only while the API's certificate is broken, for example expired).
 
 **New season:** Full-Time gives every division a new ID each season. When the team no longer appears in the old division the entities go unavailable and the log says so: delete the entry and add the team again.
 

@@ -12,7 +12,14 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.storage import Store
 
 from .api import FullTimeClient
-from .const import CONF_API_URL, DEFAULT_API_URL, DOMAIN, PLATFORMS
+from .const import (
+    CONF_API_URL,
+    CONF_VERIFY_SSL,
+    DEFAULT_API_URL,
+    DEFAULT_VERIFY_SSL,
+    DOMAIN,
+    PLATFORMS,
+)
 from .coordinator import STORAGE_VERSION, FullTimeCoordinator
 
 type FullTimeConfigEntry = ConfigEntry[FullTimeCoordinator]
@@ -29,7 +36,10 @@ def api_url(entry: ConfigEntry) -> str:
 
 async def async_setup_entry(hass: HomeAssistant, entry: FullTimeConfigEntry) -> bool:
     """Fetch the division once, then set up the entities."""
-    client = FullTimeClient(async_get_clientsession(hass), api_url(entry))
+    session = async_get_clientsession(
+        hass, verify_ssl=entry.options.get(CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL)
+    )
+    client = FullTimeClient(session, api_url(entry))
     coordinator = FullTimeCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator

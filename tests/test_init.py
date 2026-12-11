@@ -20,7 +20,11 @@ from pytest_homeassistant_custom_component.common import (
 )
 
 from custom_components.fa_fulltime.api import FullTimeError
-from custom_components.fa_fulltime.const import CONF_SCAN_INTERVAL, DOMAIN
+from custom_components.fa_fulltime.const import (
+    CONF_SCAN_INTERVAL,
+    CONF_VERIFY_SSL,
+    DOMAIN,
+)
 
 from .conftest import ENTRY_DATA, RESULTS, TEAM
 
@@ -430,8 +434,32 @@ async def test_options_change_interval_and_reload(
     assert entry.options == {
         CONF_SCAN_INTERVAL: 45,
         "api_url": "http://192.168.1.42:5069",
+        CONF_VERIFY_SSL: True,
     }
     assert entry.runtime_data.update_interval == timedelta(minutes=45)
+
+
+async def test_verify_ssl_option(
+    hass: HomeAssistant, api: AsyncMock, entry: MockConfigEntry
+) -> None:
+    """The certificate is verified unless the option turns it off."""
+    with patch("custom_components.fa_fulltime.async_get_clientsession") as session:
+        await _setup(hass, entry)
+        session.assert_called_once_with(hass, verify_ssl=True)
+        session.reset_mock()
+
+        result = await hass.config_entries.options.async_init(entry.entry_id)
+        await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            {
+                CONF_SCAN_INTERVAL: 120,
+                "api_url": entry.data["api_url"],
+                CONF_VERIFY_SSL: False,
+            },
+        )
+        await hass.async_block_till_done()
+        session.assert_called_once_with(hass, verify_ssl=False)
+    assert entry.state is ConfigEntryState.LOADED
 
 
 async def test_remove_entry_deletes_store(
